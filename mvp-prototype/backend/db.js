@@ -121,6 +121,12 @@ function getMoviesFiltered(genre, minYear, maxYear, maxDuration) {
     if (minYear && maxYear) {
       query += ' AND releaseYear BETWEEN ? AND ?';
       params.push(minYear, maxYear);
+    } else if (minYear) {
+      query += ' AND releaseYear >= ?';
+      params.push(minYear);
+    } else if (maxYear) {
+      query += ' AND releaseYear <= ?';
+      params.push(maxYear);
     }
 
     if (maxDuration) {
@@ -130,19 +136,26 @@ function getMoviesFiltered(genre, minYear, maxYear, maxDuration) {
 
     query += ' ORDER BY title';
 
-    const result = db.exec(query, params);
-    if (result.length === 0) return [];
+    // Use prepared statements with sql.js
+    const stmt = db.prepare(query);
+    stmt.bind(params);
 
-    return result[0].values.map(row => ({
-      id: row[0],
-      tmdbId: row[1],
-      title: row[2],
-      genre: row[3],
-      tmdbRating: row[4],
-      releaseYear: row[5],
-      runtime: row[6],
-      poster: row[7],
-      createdAt: row[8]
+    const rows = [];
+    while (stmt.step()) {
+      rows.push(stmt.getAsObject());
+    }
+    stmt.free();
+
+    return rows.map(row => ({
+      id: row.id,
+      tmdbId: row.tmdbId,
+      title: row.title,
+      genre: row.genre,
+      tmdbRating: row.tmdbRating,
+      releaseYear: row.releaseYear,
+      runtime: row.runtime,
+      poster: row.poster,
+      createdAt: row.createdAt
     }));
   } catch (e) {
     console.error('getMoviesFiltered error:', e);
