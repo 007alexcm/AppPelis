@@ -1,0 +1,46 @@
+{
+  "modes": [
+    {
+      "id": "balanced",
+      "name": "Balanced",
+      "description": "Equal weight to both users' preferences and overall movie quality. Best for most couples.",
+      "icon": "⚖️",
+      "isDefault": true,
+      "weights": {
+        "genre": 0.30,
+        "actor": 0.15,
+        "director": 0.10,
+        "rating": 0.45,
+        "disagreementPenalty": 0.5
+      }
+    },
+    {
+      "id": "rating-focused",
+      "name": "Rating-Focused",
+      "description": "Prioritizes highly-rated movies from IMDb/TMDB. Great if you want a guaranteed good movie.",
+      "icon": "⭐",
+      "isDefault": false,
+      "weights": {
+        "genre": 0.15,
+        "actor": 0.10,
+        "director": 0.05,
+        "rating": 0.70,
+        "disagreementPenalty": 0.3
+      }
+    },
+    {
+      "id": "preference-focused",
+      "name": "Preference-Focused",
+      "description": "Emphasizes your personal taste based on movies you've rated. Needs at least 20 ratings per person.",
+      "icon": "👤",
+      "isDefault": false,
+      "weights": {
+        "genre": 0.40,
+        "actor": 0.25,
+        "director": 0.15,
+        "rating": 0.20,
+        "disagreementPenalty": 0.7
+      }
+    }
+  ]
+}

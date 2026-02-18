@@ -1,0 +1,188 @@
+═══════════════════════════════════════════════════════════════════════════════
+🎬 AppPelis MVP - QUICK START GUIDE (2-3 minutos)
+═══════════════════════════════════════════════════════════════════════════════
+
+PASO 1: INICIA EL BACKEND
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Abre PowerShell o Terminal (Windows/Mac/Linux)
+
+2. Navega a la carpeta backend:
+   cd C:\Users\Admin\AppPelis\mvp-prototype\backend
+
+3. Instala dependencias (primera vez):
+   npm install
+
+   (Esto toma ~30 segundos. Descarga: express, cors, uuid)
+
+4. Inicia el servidor:
+   npm start
+
+   ✅ Deberías ver:
+   ✅ AppPelis MVP Backend running on http://localhost:5000
+   📍 Health check: http://localhost:5000/api/health
+
+   👉 NO CIERRES ESTA VENTANA - déjala corriendo
+
+
+PASO 2: INICIA EL FRONTEND
+═══════════════════════════════════════════════════════════════════════════════
+
+5. Abre OTRA terminal/PowerShell (nueva ventana)
+
+6. Navega a la carpeta frontend:
+   cd C:\Users\Admin\AppPelis\mvp-prototype\frontend
+
+7. Opción A - Python (más rápido si tienes Python 3):
+   python -m http.server 3000
+
+   O Opción B - NPX (si no tienes Python):
+   npx http-server -p 3000
+
+   Ambas deberían decir algo como:
+   "Serving on port 3000"
+
+   O si prefieres lo más simple:
+   - Abre el archivo index.html directamente (doble click)
+   - Navegador: file:///C:/Users/Admin/AppPelis/mvp-prototype/frontend/index.html
+
+
+PASO 3: USA LA APLICACIÓN
+═══════════════════════════════════════════════════════════════════════════════
+
+8. Abre tu navegador en:
+   http://localhost:3000
+
+   O si abriste el HTML directamente:
+   Solo sigue desde allí
+
+9. ¡Usa la app!
+
+   a) Click "Generate Invitation Link"
+      → Se crea un link shareable
+      → Copy Link
+
+   b) Selecciona Users (Alice y Bob por defecto está bien)
+
+   c) Click "Get Recommendations"
+      → Espera 1-2 segundos
+      → ¡Aparecen Top 10 películas! 🎉
+
+10. Para probar otra búsqueda:
+    Click "Try Again"
+    Repite desde paso 9b
+
+
+ESTRUCTURA DE CARPETAS
+═══════════════════════════════════════════════════════════════════════════════
+
+mvp-prototype/
+├── backend/
+│   ├── package.json      → Lista de dependencias
+│   ├── index.js          → API servidor (3 endpoints)
+│   └── data.js           → Datos mock (usuarios + películas)
+│
+├── frontend/
+│   └── index.html        → App completa (HTML + CSS + JS)
+│
+├── README.md             → Documentación completa
+└── SETUP.txt             → Este archivo
+
+
+QUÉ VAS A VER
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ Interface limpia y moderna (gradiente morado)
+✅ 3 pasos simples (Create → Select → Results)
+✅ Top 10 películas con:
+   - Rank y emoji
+   - Título y género
+   - Scores de Alice y Bob
+   - Joint Score (el promedio ponderado)
+   - Explicación humana
+
+Ejemplo de resultado:
+#1 🌀 Inception (Sci-Fi)
+   Alice: 4/5 ⭐  Bob: 5/5 ⭐
+   Joint Score: 4.5/5
+   💡 Alice loves Sci-Fi. Bob loves Sci-Fi. High TMDB rating (8.8/10)
+
+
+ALGORITMO SIMPLIFICADO
+═══════════════════════════════════════════════════════════════════════════════
+
+Individual Score = Lo que cada usuario le dio a la película (1-5)
+
+Joint Score = Promedio - Penalización por desacuerdo
+            = (Score_Alice + Score_Bob) / 2 - (0.5 × |Score_Alice - Score_Bob|)
+
+Resultado: Películas donde ambos están de acuerdo tienen scores altos
+
+
+DATOS MOCK
+═══════════════════════════════════════════════════════════════════════════════
+
+Alice ama:       Bob ama:
+- Avengers (5)   - The Office (5)
+- Inception (4)  - Inception (5)
+- Dark Knight (5)- Interstellar (5)
+
+→ Recomendará: Películas donde ambos coinciden (Inception, Sci-Fi, etc.)
+
+
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+❌ "Cannot find module 'express'"
+→ Ejecutaste npm install? Intenta de nuevo:
+  npm install
+
+❌ "Port 5000 already in use"
+→ Algo más está usando el puerto 5000
+→ Cierra otras aplicaciones Node.js
+→ O cambia port en backend/index.js línea 77:
+  const PORT = 5001; // En lugar de 5000
+
+❌ "Connection refused localhost:5000"
+→ El backend NO está corriendo
+→ Verifica la terminal del backend: ¿Ves "running on 5000"?
+
+❌ CORS error en console
+→ Normal si los servidores no están en los puertos correctos
+→ Backend: http://localhost:5000
+→ Frontend: http://localhost:3000
+
+❌ Invitation shows error "invalid or expired"
+→ Crea una nueva invitación (links expiran en 24h)
+
+❌ No veo recomendaciones, solo error
+→ Revisa la consola del navegador (F12)
+→ ¿El backend está corriendo?
+
+
+PRÓXIMOS PASOS (POST-MVP)
+═══════════════════════════════════════════════════════════════════════════════
+
+Si quieres mejorar desde aquí:
+
+1. Agregar más películas en backend/data.js
+2. Agregar más usuarios
+3. Agregar filtros (género, año)
+4. Cambiar a Base de datos real (PostgreSQL)
+5. Integrar TMDB API real
+6. Agregar autenticación real
+7. Mejorar algoritmo (incluir actores, directores, etc.)
+
+Ver tasks.md en el repo principal para el plan completo (85 tareas, 7 días)
+
+
+¡LISTO! 🚀
+═══════════════════════════════════════════════════════════════════════════════
+
+Preguntas? Revisar README.md para más detalles
+
+API Endpoints disponibles:
+- POST   /api/invitations              → Crear link
+- GET    /api/invitations/:token       → Validar token
+- POST   /api/recommendations/generate → Obtener Top 10
+- GET    /api/health                   → Health check

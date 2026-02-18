@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+*.npm
+*.yarn
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build
+dist/
+build/
+.next/
+out/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+
+# Testing
+coverage/
+.nyc_output/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Database
+*.db
+*.sqlite
+
+# Temp files
+*.tmp
+.tmp/
+
+# Screenshots
+*.png
+*.jpg
+*.jpeg
+
+# MCP/Claude specific
+.mcp.json
+.codex/
+.playwright-mcp/
+.specify/scripts/
+
+# Package locks (optional, for consistency)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml

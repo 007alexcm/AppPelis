@@ -1,0 +1,17 @@
+{
+  "name": "apppelis-mvp-backend",
+  "version": "2.0.0",
+  "description": "AppPelis MVP - Joint Movie Recommendations (with SQLite)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js",
+    "setup": "node setup-db.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "sql.js": "^1.14.0",
+    "uuid": "^9.0.0"
+  }
+}
