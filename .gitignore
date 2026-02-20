@@ -44,16 +44,22 @@ Thumbs.db
 *.tmp
 .tmp/
 
-# Screenshots
+# Screenshots & test files
 *.png
 *.jpg
 *.jpeg
+hello.html
 
 # MCP/Claude specific
 .mcp.json
 .codex/
 .playwright-mcp/
 .specify/scripts/
+.serena/
+
+# Local overrides (production credentials)
+docker-compose.override.yml
+.env.*.production
 
 # Package locks (optional, for consistency)
 package-lock.json

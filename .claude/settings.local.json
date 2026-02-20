@@ -1,0 +1,52 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(node setup-db.js:*)",
+      "Bash(timeout 5 npm start:*)",
+      "Bash(curl:*)",
+      "mcp__playwright__browser_fill_form",
+      "mcp__playwright__browser_click",
+      "mcp__playwright__browser_snapshot",
+      "mcp__playwright__browser_console_messages",
+      "mcp__playwright__browser_evaluate",
+      "mcp__playwright__browser_select_option",
+      "mcp__playwright__browser_network_requests",
+      "mcp__playwright__browser_take_screenshot",
+      "mcp__playwright__browser_close",
+      "Bash(\"C:\\\\Users\\\\Admin\\\\AppPelis\\\\mvp-prototype\\\\README.md\":*)",
+      "Bash(ls:*)",
+      "Bash(.html)",
+      "Bash(.json)",
+      "Bash(.js)",
+      "Bash(.db \")",
+      "Bash(npm init:*)",
+      "mcp__playwright__browser_type",
+      "mcp__playwright__browser_wait_for",
+      "mcp__playwright__browser_run_code",
+      "Bash(powershell -Command \".specify/scripts/powershell/check-prerequisites.ps1 -Json -RequireTasks -IncludeTasks\")",
+      "Bash(netstat:*)",
+      "Bash(lsof:*)",
+      "Bash(git add:*)",
+      "Bash(git reset:*)",
+      "Bash(pkill:*)",
+      "Bash(xargs kill:*)",
+      "Bash(taskkill:*)",
+      "Bash(cmd /c taskkill /PID 9964 /F)",
+      "Bash(python3:*)",
+      "Bash(wmic process where processid=9964 delete /nointeractive)",
+      "Bash(powershell -Command \"Stop-Process -Id 9964 -Force -ErrorAction SilentlyContinue; Start-Sleep -Seconds 2\")",
+      "mcp__serena__list_dir",
+      "mcp__serena__activate_project",
+      "mcp__serena__read_file",
+      "mcp__serena__read_memory",
+      "mcp__serena__create_text_file",
+      "mcp__serena__write_memory"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "serena"
+  ]
+}
